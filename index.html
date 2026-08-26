@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA TÁCTICO DE COMUNICACIONES - CCIC</title>
+    <!-- Font Inter para tipografía ejecutiva y moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Marked.js para renderizar Markdown limpio -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #0b131f;
+            --glass-bg: rgba(22, 34, 53, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-card: rgba(15, 23, 42, 0.65);
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --accent-glow: rgba(37, 99, 235, 0.25);
+            --accent-emerald: #10b981;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        /* HEADER EJECUTIVO */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 16px 28px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-blue), #1e40af);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        h1 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .status-pills {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        /* METRICAS SUPERIORES */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 18px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .panel-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* DROPZONE ELEGANTE */
+        .dropzone {
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+            background: var(--glass-card);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dropzone:hover {
+            border-color: var(--accent-blue);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .dropzone-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .dropzone-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .file-list {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: var(--accent-emerald);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* PRESET PILLS */
+        .preset-grid {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-preset {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-preset:hover {
+            background: rgba(37, 99, 235, 0.15);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        /* BOTÓN PRINCIPAL GLOSSY */
+        .btn-execute {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-hover));
+            border: none;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 16px var(--accent-glow);
+            transition: all 0.2s ease;
+        }
+
+        .btn-execute:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* REPORTE EJECUTIVO DE SALIDA */
+        .report-box {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 320px;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #e2e8f0;
+        }
+
+        .report-box h1, .report-box h2, .report-box h3 {
+            color: #60a5fa !important;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 6px;
+        }
+
+        .report-box h1:first-child, .report-box h2:first-child, .report-box h3:first-child {
+            margin-top: 0;
+        }
+
+        .report-box strong {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .report-box ul, .report-box ol {
+            margin-left: 20px;
+            margin-bottom: 14px;
+        }
+
+        .report-box p {
+            margin-bottom: 12px;
+        }
+
+        .loader {
+            display: none;
+            color: #60a5fa;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header>
+        <div class="brand-container">
+            <div class="brand-icon">🛡️</div>
+            <div>
+                <h1>SISTEMA TÁCTICO DE COMUNICACIONES</h1>
+                <div class="subtitle">Centro de Control de Comunicaciones e Informática (CCIC)</div>
+            </div>
+        </div>
+
+        <div class="status-pills">
+            <div class="pill"><div class="pill-dot"></div> VOACAP Sync</div>
+            <div class="pill">Gemini 3.6 Flash</div>
+        </div>
+    </header>
+
+    <!-- Métricas -->
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-label">Monitoreo Web</div>
+            <div class="metric-value">VOACAP HF Online</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Banda Táctica</div>
+            <div class="metric-value">HF / NVIS (3 - 30 MHz)</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Doctrina Base</div>
+            <div class="metric-value">ROP-05-10 CCIC</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Fuentes Activas</div>
+            <div class="metric-value" id="pdfCount">Base local lista</div>
+        </div>
+    </div>
+
+    <!-- Dashboard Dual -->
+    <div class="dashboard-layout">
+        
+        <!-- Panel Izquierdo: Configuración y Documentos -->
+        <div class="glass-panel">
+            <div class="panel-title">🌐 Fuentes de Información</div>
+            
+            <div class="form-group">
+                <label>URL de Monitoreo de Propagación</label>
+                <input type="text" id="urlWeb" value="https://www.voacap.com/hf/">
+            </div>
+
+            <div class="form-group">
+                <label>Biblioteca de Reglamentos (PDFs)</label>
+                <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
+                    <span class="dropzone-icon">📄</span>
+                    <div class="dropzone-text">Haz clic para adjuntar o arrastra reglamentos en PDF</div>
+                    <input type="file" id="pdfInput" multiple accept=".pdf" style="display:none;" onchange="updateFiles()">
+                </div>
+                <div class="file-list" id="fileNames"></div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho: Operaciones e Informe -->
+        <div class="glass-panel">
+            <div class="panel-title">💬 Consultas y Requerimientos Tácticos</div>
+            
+            <div class="preset-grid">
+                <button class="btn-preset" onclick="setPreset(1)">🎯 Enlace NVIS (150 km)</button>
+                <button class="btn-preset" onclick="setPreset(2)">🏢 Estructura CCIC</button>
+                <button class="btn-preset" onclick="setPreset(3)">⚡ Protección Electrónica</button>
+            </div>
+
+            <div class="form-group">
+                <label>Requerimiento Operativo Táctico</label>
+                <textarea id="prompt" rows="4" placeholder="Escriba su consulta o instrucción táctica aquí..."></textarea>
+            </div>
+
+            <button class="btn-execute" onclick="enviarConsulta()">Generar Informe Táctico</button>
+
+            <div class="loader" id="loader">
+                ⏳ Analizando parámetros de VOACAP, procesando reglamentos y generando informe ejecutivo...
+            </div>
+
+            <div style="margin-top: 24px;">
+                <label>Informe Táctico de Inteligencia</label>
+                <div class="report-box" id="output">
+                    <span style="color: var(--text-muted);">El informe estructurado aparecerá aquí al ejecutar la consulta.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateFiles() {
+            const input = document.getElementById('pdfInput');
+            const fileNames = document.getElementById('fileNames');
+            const pdfCount = document.getElementById('pdfCount');
+            
+            if(input.files.length > 0) {
+                let list = Array.from(input.files).map(f => "✓ " + f.name).join("<br>");
+                fileNames.innerHTML = list;
+                pdfCount.innerText = input.files.length + " PDF(s) cargado(s)";
+            }
+        }
+
+        function setPreset(n) {
+            const p = document.getElementById('prompt');
+            if(n===1) p.value = "Analiza los datos actuales de VOACAP e indícame la mejor frecuencia HF y la longitud de un dipolo NVIS para un enlace de 150 km según el ROP-05-10.";
+            if(n===2) p.value = "Según el ROP-05-10 y la doctrina cargada, detalla los centros y componentes principales de la estructura del CCIC.";
+            if(n===3) p.value = "Indica medidas de protección electrónica y seguridad de emisiones para la instalación de un centro de transmisiones táctico.";
+        }
+
+        async function enviarConsulta() {
+            const prompt = document.getElementById('prompt').value;
+            const urlWeb = document.getElementById('urlWeb').value;
+            const files = document.getElementById('pdfInput').files;
+            const loader = document.getElementById('loader');
+            const output = document.getElementById('output');
+
+            if(!prompt.trim()) return alert("Por favor ingrese una consulta antes de procesar.");
+
+            loader.style.display = "block";
+            output.innerHTML = "";
+
+            const formData = new FormData();
+            formData.append('pregunta', prompt);
+            formData.append('url_web', urlWeb);
+            for(let i=0; i<files.length; i++) formData.append('archivos_pdf', files[i]);
+
+            try {
+                const res = await fetch('/api/consultar', { method: 'POST', body: formData });
+                const data = await res.json();
+                loader.style.display = "none";
+                
+                if(data.status === "ok") {
+                    output.innerHTML = marked.parse(data.informe);
+                } else {
+                    output.innerHTML = "<span style='color:#ef4444;'>Error en el análisis: " + data.detail + "</span>";
+                }
+            } catch(e) {
+                loader.style.display = "none";
+                output.innerHTML = "<span style='color:#ef4444;'>Error de conexión con el servidor.</span>";
+            }
+        }
+    </script>
+</body>
+</html>
